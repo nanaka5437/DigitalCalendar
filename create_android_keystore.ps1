@@ -3,7 +3,7 @@ param(
     [string]$Alias = "digitalcalendar",
     [string]$CommonName = "Digital Calendar",
     [string]$OrganizationalUnit = "Personal",
-    [string]$Organization = "nanamitm",
+    [string]$Organization = "nanaka5437",
     [string]$Country = "JP",
     [int]$ValidityDays = 10950
 )
