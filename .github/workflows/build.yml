@@ -31,7 +31,7 @@ jobs:
       - name: Install Qt for Windows
         shell: pwsh
         run: |
-          python -m pip install --upgrade "aqtinstall @ git+https://github.com/miurahr/aqtinstall.git@master" "py7zr==1.0.*"
+          python -m pip install --upgrade "aqtinstall @ git+https://github.com/miurahr/aqtinstall.git@master"
           python -m aqt -c .\.github\aqt-settings.ini install-qt windows desktop $env:QT_VERSION win64_mingw --outputdir $env:QT_ROOT --UNSAFE-ignore-hash
           python -m aqt -c .\.github\aqt-settings.ini install-tool windows desktop tools_mingw1310 --outputdir $env:QT_ROOT --UNSAFE-ignore-hash
 
@@ -82,7 +82,7 @@ jobs:
       - name: Install Qt for Android
         shell: pwsh
         run: |
-          python -m pip install --upgrade "aqtinstall @ git+https://github.com/miurahr/aqtinstall.git@master" "py7zr==1.0.*"
+          python -m pip install --upgrade "aqtinstall @ git+https://github.com/miurahr/aqtinstall.git@master"
           python -m aqt -c .\.github\aqt-settings.ini install-qt windows android $env:QT_VERSION android_arm64_v8a --autodesktop --outputdir $env:QT_ROOT --UNSAFE-ignore-hash
 
       - name: Build debug APK
