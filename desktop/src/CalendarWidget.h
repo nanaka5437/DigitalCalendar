@@ -33,6 +33,7 @@ private:
     };
 
     void updateClock();
+    void scheduleNextTick();
     void paintSurface(QPainter &painter, const QRectF &surfaceRect);
     void paintHeader(QPainter &painter, const QRectF &area);
     void paintMonth(QPainter &painter, const MonthLayout &layout);
