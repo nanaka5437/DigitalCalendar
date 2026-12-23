@@ -393,7 +393,7 @@ void CalendarWidget::paintMonth(QPainter &painter, const MonthLayout &layout)
         }
 
         if (isToday) {
-            painter.setPen(Qt::white);
+            painter.setPen(isDarkMode() ? QColor(12, 18, 19) : QColor(Qt::white));
         } else if (column == 0) {
             painter.setPen(sundayColor());
         } else if (!layout.current) {
