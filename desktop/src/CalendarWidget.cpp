@@ -181,11 +181,21 @@ void CalendarWidget::setAlwaysOnTop(bool enabled)
         flags &= ~Qt::WindowStaysOnTopHint;
     }
 
+    // While maximized, pos()/size() describe the maximized window; restore the normal geometry instead.
+    const Qt::WindowStates state = topLevel->windowState();
+    const bool expanded = state & (Qt::WindowMaximized | Qt::WindowFullScreen);
     const QPoint position = topLevel->pos();
     const QSize size = topLevel->size();
+    const QRect normalGeometry = topLevel->normalGeometry();
     topLevel->setWindowFlags(flags);
-    topLevel->resize(size);
-    topLevel->move(position);
+    if (expanded) {
+        topLevel->setWindowState(Qt::WindowNoState);
+        topLevel->setGeometry(normalGeometry);
+        topLevel->setWindowState(state);
+    } else {
+        topLevel->resize(size);
+        topLevel->move(position);
+    }
     topLevel->show();
     topLevel->raise();
     topLevel->activateWindow();
