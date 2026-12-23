@@ -57,7 +57,9 @@ CalendarWidget::CalendarWidget(QWidget *parent)
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     connect(&m_timer, &QTimer::timeout, this, &CalendarWidget::updateClock);
-    m_timer.start(1000);
+    m_timer.setSingleShot(true);
+    m_timer.setTimerType(Qt::PreciseTimer);
+    scheduleNextTick();
 }
 
 void CalendarWidget::showPreviousMonth()
@@ -174,7 +176,14 @@ void CalendarWidget::updateClock()
         m_currentDate = today;
         m_baseMonth = m_currentDate.addMonths(-1);
     }
+    scheduleNextTick();
     update();
+}
+
+void CalendarWidget::scheduleNextTick()
+{
+    // Re-align to the next second every time; a free-running 1 s timer drifts and skips seconds.
+    m_timer.start(1000 - QTime::currentTime().msec());
 }
 
 void CalendarWidget::setAlwaysOnTop(bool enabled)

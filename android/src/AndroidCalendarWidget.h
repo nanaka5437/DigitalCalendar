@@ -38,6 +38,7 @@ private:
     void toggleTimeMode();
     void cycleThemeMode();
     void updateClock();
+    void scheduleNextTick();
 
     void handlePress(const QPointF &position);
     void handleRelease(const QPointF &position);
