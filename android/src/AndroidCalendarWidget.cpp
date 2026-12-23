@@ -35,6 +35,12 @@ QFont fittedFont(const QString &text, const QFont &base, const QRectF &rect, int
     return font;
 }
 
+// Qt only maps "h" to 1-12 when the format also contains AP, so format with it and drop the suffix.
+QString twelveHourText(const QTime &time)
+{
+    return time.toString("h:mm AP").section(QLatin1Char(' '), 0, 0);
+}
+
 int scaledPointSize(qreal basis, qreal ratio, int minimum, int maximum)
 {
     return qBound(minimum, qRound(basis * ratio), maximum);
@@ -254,7 +260,7 @@ void AndroidCalendarWidget::paintHeader(QPainter &painter, const QRectF &area)
     painter.save();
 
     const QString dateText = m_currentDate.toString("yyyy.MM.dd ddd");
-    const QString timeText = m_twentyFourHour ? m_currentTime.toString("HH:mm") : m_currentTime.toString("h:mm");
+    const QString timeText = m_twentyFourHour ? m_currentTime.toString("HH:mm") : twelveHourText(m_currentTime);
     const QString secondsText = m_currentTime.toString("ss");
     const QString periodText = m_twentyFourHour ? QString() : m_currentTime.toString("AP");
     const bool compact = area.width() < area.height() * 5.2;
