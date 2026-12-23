@@ -35,8 +35,17 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $failed = @()
 Get-ChildItem "$extractDir\lib" -Recurse -Filter "*.so" | ForEach-Object {
     $output = & $readelf -l "$($_.FullName)"
-    $loadLines = $output | Where-Object { $_ -match '^\s*LOAD\s' }
-    $badLines = $loadLines | Where-Object { $_ -notmatch '0x4000\s*$' }
+    if ($LASTEXITCODE -ne 0) {
+        throw "llvm-readelf failed with exit code ${LASTEXITCODE}: $($_.FullName)"
+    }
+    $loadLines = @($output | Where-Object { $_ -match '^\s*LOAD\s' })
+    if ($loadLines.Count -eq 0) {
+        throw "No LOAD segments found: $($_.FullName)"
+    }
+    # Larger alignments such as 64 KB (0x10000) also satisfy the 16 KB requirement.
+    $badLines = @($loadLines | Where-Object {
+        !($_ -match '0x([0-9a-fA-F]+)\s*$') -or ([Convert]::ToInt64($Matches[1], 16) % 0x4000) -ne 0
+    })
     if ($badLines.Count -gt 0) {
         $failed += $_.FullName
         Write-Host "[4KB or mixed] $($_.FullName)"
