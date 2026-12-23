@@ -62,6 +62,12 @@ Android 版:
 .\run.ps1
 ```
 
+別の Qt でビルドした場合は、同じ `-QtRoot` / `-QtVersion` を指定します:
+
+```powershell
+.\run.ps1 -QtRoot C:\Qt -QtVersion 6.11.1
+```
+
 配布用 ZIP を作成:
 
 ```powershell
