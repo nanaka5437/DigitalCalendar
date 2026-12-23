@@ -42,6 +42,9 @@ $distinguishedName = "CN=$CommonName, OU=$OrganizationalUnit, O=$Organization, C
     -dname $distinguishedName `
     -storepass $storePasswordText `
     -keypass $keyPasswordText
+if ($LASTEXITCODE -ne 0) {
+    throw "keytool failed with exit code $LASTEXITCODE."
+}
 
 @"
 storeFile=$KeystorePath

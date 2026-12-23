@@ -83,6 +83,9 @@ if ($HostQtPath) {
 }
 
 & $cmake @configureArgs
+if ($LASTEXITCODE -ne 0) {
+    throw "CMake configure failed with exit code $LASTEXITCODE."
+}
 
 $gradleReleaseApk = ".\$buildDir\android-build\build\outputs\apk\release\android-build-release.apk"
 $releaseApk = ".\$buildDir\DigitalCalendarAndroid-release.apk"
@@ -103,6 +106,9 @@ foreach ($path in $stalePaths) {
 
 & $cmake --build $buildDir
 $buildExitCode = $LASTEXITCODE
+if ($buildExitCode -ne 0) {
+    throw "Release build failed with exit code $buildExitCode."
+}
 
 if (Test-Path $gradleReleaseApk) {
     Copy-Item -LiteralPath $gradleReleaseApk -Destination $releaseApk -Force
@@ -110,6 +116,4 @@ if (Test-Path $gradleReleaseApk) {
     exit 0
 }
 
-if ($buildExitCode -ne 0) {
-    throw "Release build failed with exit code $buildExitCode."
-}
+throw "Release APK was not created. Check the signing configuration."

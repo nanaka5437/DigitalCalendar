@@ -27,5 +27,11 @@ if ($mingw) {
     -DCMAKE_PREFIX_PATH="$qtPrefix" `
     -DCMAKE_MAKE_PROGRAM="$ninja" `
     -DCMAKE_BUILD_TYPE=Release
+if ($LASTEXITCODE -ne 0) {
+    throw "CMake configure failed with exit code $LASTEXITCODE."
+}
 
 & $cmake --build build
+if ($LASTEXITCODE -ne 0) {
+    throw "Build failed with exit code $LASTEXITCODE."
+}
