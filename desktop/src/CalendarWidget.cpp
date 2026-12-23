@@ -139,6 +139,11 @@ void CalendarWidget::contextMenuEvent(QContextMenuEvent *event)
 
 void CalendarWidget::mousePressEvent(QMouseEvent *event)
 {
+    if (event->button() != Qt::LeftButton) {
+        QWidget::mousePressEvent(event);
+        return;
+    }
+
     const QPointF position = event->position();
     if (m_timeHitRect.contains(position)) {
         setTwentyFourHourMode(!m_twentyFourHour);
