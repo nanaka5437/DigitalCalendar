@@ -61,6 +61,9 @@ $gradleDebugApk = ".\$buildDir\android-build\build\outputs\apk\debug\android-bui
 $debugApk = ".\$buildDir\DigitalCalendarAndroid-debug.apk"
 
 & $cmake @configureArgs
+if ($LASTEXITCODE -ne 0) {
+    throw "CMake configure failed with exit code $LASTEXITCODE."
+}
 
 $stalePaths = @(
     "$buildDir\android-build\libs",
@@ -79,6 +82,9 @@ foreach ($path in $stalePaths) {
 
 & $cmake --build $buildDir
 $buildExitCode = $LASTEXITCODE
+if ($buildExitCode -ne 0) {
+    throw "Debug build failed with exit code $buildExitCode."
+}
 
 if (Test-Path $qtDebugApk) {
     Copy-Item -LiteralPath $qtDebugApk -Destination $debugApk -Force
@@ -91,7 +97,4 @@ if (Test-Path $gradleDebugApk) {
     exit 0
 }
 
-if ($buildExitCode -ne 0) {
-    throw "Debug build failed with exit code $buildExitCode."
-}
 throw "Debug APK was not created."

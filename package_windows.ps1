@@ -40,6 +40,9 @@ Copy-Item -LiteralPath $exePath -Destination $packageDir -Force
     --no-system-d3d-compiler `
     --no-opengl-sw `
     (Join-Path $packageDir "DigitalCalendar.exe")
+if ($LASTEXITCODE -ne 0) {
+    throw "windeployqt failed with exit code $LASTEXITCODE."
+}
 
 if (Test-Path $zipPath) {
     Remove-Item -LiteralPath $zipPath -Force
